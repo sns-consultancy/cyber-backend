@@ -1,0 +1,37 @@
+image:
+  repository: yourorg/cyber-backend
+  tag: latest
+  pullPolicy: IfNotPresent
+
+env:
+  MODEL_PATH: /app/model.joblib
+  THRESHOLD_PATH: /data/threshold.json
+  DECISION_THRESHOLD: "0.0"
+  LOG_LEVEL: INFO
+  ALLOWED_ORIGINS: "https://your-ui.example.com,*"
+  DB_URL: "postgresql+psycopg2://cyber:cyber@postgresql:5432/cyberdb"
+  SLACK_WEBHOOK_URL: ""
+  ALERT_EMAIL_TO: ""
+  SMTP_URL: ""
+
+service:
+  type: ClusterIP
+  port: 8000
+
+ingress:
+  enabled: true
+  className: nginx
+  hosts:
+    - host: api.yourdomain.com
+      paths:
+        - path: /
+          pathType: Prefix
+  tls: []  # add cert secret if needed
+
+resources:
+  limits:
+    cpu: 500m
+    memory: 512Mi
+  requests:
+    cpu: 200m
+    memory: 256Mi

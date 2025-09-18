@@ -1,0 +1,48 @@
+version: "3.9"
+services:
+  api:
+    image: yourorg/cyber-backend:latest   # or build: .
+    command: uvicorn main:app --host 0.0.0.0 --port 8000
+    environment:
+      MODEL_PATH: ${MODEL_PATH:-/app/model.joblib}
+      DB_URL: postgresql+psycopg2://cyber:${POSTGRES_PASSWORD:-cyber}@db:5432/cyberdb
+      THRESHOLD_PATH: /data/threshold.json
+      DECISION_THRESHOLD: "0.0"
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173,*}
+      LOG_LEVEL: INFO
+      SLACK_WEBHOOK_URL: ${SLACK_WEBHOOK_URL:-}
+      ALERT_EMAIL_TO: ${ALERT_EMAIL_TO:-}
+      SMTP_URL: ${SMTP_URL:-}
+    ports: ["8000:8000"]
+    volumes:
+      - api-data:/data
+    depends_on: [db]
+
+  db:
+    image: postgres:14
+    environment:
+      POSTGRES_DB: cyberdb
+      POSTGRES_USER: cyber
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cyber}
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+
+  prometheus:
+    image: prom/prometheus:latest
+    command: ["--config.file=/etc/prometheus/prometheus.yml"]
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports: ["9090:9090"]
+    depends_on: [api]
+
+  grafana:
+    image: grafana/grafana:10.4.2
+    ports: ["3000:3000"]
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+    depends_on: [prometheus]
+
+volumes:
+  api-data:
+  pg-data:

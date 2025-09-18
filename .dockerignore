@@ -1,0 +1,24 @@
+# Python artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual envs & local tools
+.venv/
+env/
+.vscode/
+.idea/
+
+# Git & OS
+.git/
+.gitignore
+.DS_Store
+
+# Node bits (if repo has frontend)
+node_modules/
+
+# Big local data
+*.csv
+*.parquet
+*.ipynb_checkpoints

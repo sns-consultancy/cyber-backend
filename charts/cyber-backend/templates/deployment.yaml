@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "cyber-backend.fullname" . }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: {{ include "cyber-backend.name" . }} }
+  template:
+    metadata:
+      labels: { app: {{ include "cyber-backend.name" . }} }
+    spec:
+      containers:
+        - name: api
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          args: ["uvicorn","main:app","--host","0.0.0.0","--port","8000"]
+          ports: [{ containerPort: 8000 }]
+          env:
+            {{- range $k, $v in .Values.env }}
+            - name: {{ $k }}
+              value: "{{ $v }}"
+            {{- end }}
+          livenessProbe:
+            httpGet: { path: /health, port: 8000 }
+            initialDelaySeconds: 10
+          readinessProbe:
+            httpGet: { path: /, port: 8000 }
+            initialDelaySeconds: 5

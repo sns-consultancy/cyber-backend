@@ -1,0 +1,32 @@
+# Core ML + utilities
+numpy>=1.23.0
+scikit-learn>=1.2.0
+scipy>=1.10.0
+joblib>=1.2.0
+
+# API (FastAPI + dependencies)
+fastapi>=0.110.0
+uvicorn[standard]>=0.23.0
+
+# CORS, HTTP, and async utils
+httptools>=0.5.0
+websockets>=11.0
+python-dotenv>=1.0.0
+
+# Typing + validation
+pydantic>=2.0.0
+pydantic-core>=2.0.0
+typing-extensions>=4.5.0
+
+prometheus-client
+SQLAlchemy>=2.0
+alembic
+requests
+python-dateutil
+
+pandas
+python-multipart
+authlib
+itsdangerous
+psycopg2-binary
+jinja2>=3.1

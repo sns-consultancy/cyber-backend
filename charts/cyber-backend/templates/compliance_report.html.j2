@@ -1,0 +1,42 @@
+<!doctype html><html><head>
+<meta charset="utf-8"/>
+<title>{{ title }}</title>
+<style>
+ body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;margin:24px}
+ h1{margin:0 0 12px} h2{margin:24px 0 8px}
+ table{border-collapse:collapse;width:100%} th,td{border:1px solid #ddd;padding:8px}
+ .pill{display:inline-block;padding:2px 8px;border-radius:999px;background:#eee}
+</style>
+</head><body>
+<h1>{{ title }}</h1>
+<p class="pill">Tenant: {{ tenant }}</p>
+<p>Generated: {{ generated }}</p>
+
+<h2>Summary</h2>
+<ul>
+  <li>P1 alerts: {{ summary.p1 }}</li>
+  <li>P2 alerts: {{ summary.p2 }}</li>
+</ul>
+
+{% if findings %}
+<h2>Findings</h2>
+<ul>{% for f in findings %}<li>{{ f }}</li>{% endfor %}</ul>
+{% endif %}
+
+<h2>Recent Alerts</h2>
+<table>
+  <thead><tr><th>Time</th><th>Detector</th><th>Severity</th><th>Risk</th><th>Entity</th><th>Title</th></tr></thead>
+  <tbody>
+    {% for a in alerts %}
+    <tr>
+      <td>{{ a.created_at }}</td>
+      <td>{{ a.detector }}</td>
+      <td>{{ a.severity }}</td>
+      <td>{{ "%.2f"|format(a.risk) }}</td>
+      <td>{{ a.entity }}</td>
+      <td>{{ a.title }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</body></html>

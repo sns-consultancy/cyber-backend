@@ -1,0 +1,50 @@
+# --- Python bytecode & caches ---
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.mypy_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# --- Virtual environments (POSIX & Windows) ---
+venv/
+.venv*/
+.venv/
+env/
+ENV/
+**/Lib/
+**/Scripts/
+**/Include/
+**/pyvenv.cfg
+
+# --- Local databases & generated artifacts ---
+cyber.db
+*.db
+*.sqlite*
+# ML models / binaries
+model*.joblib
+*.joblib
+*.pkl
+*.h5
+*.onnx
+
+# --- Secrets / environment ---
+.env
+.env.*
+!.env.example
+
+# --- Logs ---
+logs/
+*.log
+
+# --- Notebooks & checkpoints (optional) ---
+.ipynb_checkpoints/
+*.ipynb
+
+# --- OS/Editor junk ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
